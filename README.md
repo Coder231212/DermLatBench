@@ -4,7 +4,33 @@ DermLatBench is a metadata-only benchmark for evaluating whether medical vision-
 
 **This repository intentionally contains no actual images.** It contains metadata, labels, source-provenance documentation, permission/access directions, Skin Deep real-time masking code, and local-only periorbital cropping utilities.
 
-Generated: 2026-10-08
+Metadata snapshot: 2026-10-08
+
+## Current evaluated cohort
+
+The 11,999-image cohort used for the current four-class evaluation is
+[`data/dermlatbench_nonskindeep_metadata.csv`](data/dermlatbench_nonskindeep_metadata.csv).
+It contains 10,379 SCIN, 656 DDI, 748 MEDIQA-WV, 178 UNM Atlas, and 38 MST-E
+periocular images. Each image has three independent laterality annotations and
+one final adjudicated patient-side target:
+
+| Final target | Images |
+|:-------------|-------:|
+| `LEFT` | 2,782 |
+| `RIGHT` | 2,664 |
+| `BILATERAL_OR_MIDLINE` | 1,099 |
+| `UNABLE_TO_DETERMINE` | 5,454 |
+
+The broader [`data/dermlatbench_metadata.csv`](data/dermlatbench_metadata.csv)
+contains 12,541 annotated images across all listed sources. Use the 11,999-image
+file when comparing with the currently reported model evaluations. The target
+column in both files is `final_patient_laterality`. These are image-level
+judgments about what the visible photograph supports; a source dataset's
+case-reported body site is not itself a patient-side ground truth label.
+
+The frozen task wording, original/mirror target mapping, and score definitions
+are in [the evaluation protocol](docs/EVALUATION_PROTOCOL.md). Images must be
+obtained from their original sources under their respective terms.
 
 ## Citation
 
